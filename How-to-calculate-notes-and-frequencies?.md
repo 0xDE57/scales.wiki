@@ -3,7 +3,7 @@ There seems to be much terminology to refer to the same scale: (Western scale, 1
 
 This following calculations and formulas in this document aim to conform to Scientific Pitch Notation (SPN) / International Pitch Notation (IPN).
 
-Code snippets will by pythonic, but the formulas should be simple enough to understand implement in any language.
+Code snippets will by pythonic, but the formulas should be simple enough to understand and implement in any language.
 
 We can define notes from A to G#.
 (I started on C here because piano is typically represented as "starting on C")
@@ -35,6 +35,8 @@ def
 ```
 
 ## Mapping MIDI key ID's to notes
+Using A4 as a reference note. The MIDI note for A4 is 69.
+(midiNote - a4KeyMIDI) / 12
 
 ```python
 a4Freq = 440.0
