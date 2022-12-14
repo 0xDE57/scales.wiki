@@ -29,39 +29,34 @@ todo: handle sharps and flats appropriately
 ## Calculating pitch for note
 Pitch of a note is typically expressed in terms of its frequency in hertz (Hz).
 
-
- twelfth root of two
-
-
-`pitch = reference frequency * (2^(steps from reference note / 12))`
-
 The reference frequency is the pitch of the reference note, which is typically A4 (also known as A440) with a frequency of 440 Hz in equal temperament. 
 
 `A4 = 440.0Hz`
 
-The steps from reference note is the number of steps (or intervals) the note is from the reference note on the musical scale. For example, if you want to calculate the pitch of C4 (middle C), you would use the following calculation:
+ twelfth root of two
+
+`pitch = reference frequency * (2^(steps from reference note / 12))`
+
+
+The steps from reference note is the number of steps (or intervals) the note is from the reference note on the musical scale. 
+number of half steps the note is away from A4
+For example, if you want to calculate the pitch of C4 (middle C), you would use the following calculation:
 
 `pitch = 440 * (2^((3 - 9) / 12)) = 261.6255653005986`
 
 This means that the pitch of C4 is 261.6255653005986 Hz.
 
 
-```python
-def todo 
-```
-
-
-
 ## Mapping MIDI key ID's to notes
 Using A4 as a reference note. The MIDI note for A4 is 69. steps from reference note = 
-(midiNote - a4KeyMIDI)
+(midi_note - a4_key_midi)
 
 ```python
-a4Freq = 440.0
-a4KeyMIDI = 69
+a4_freq = 440.0
+a4_key_midi = 69
 
-def MIDINoteToFrequency(midiNote):    
-    return a4Freq * math.pow(2, (midiNote - a4KeyMIDI) / 12)
+def midi_note_to_frequency(midi_note):    
+    return a4_freq * math.pow(2, (midi_note - a4_key_midi) / 12)
 ```
 
 
@@ -87,7 +82,7 @@ This means that the pitch of A3 is 1200 cents lower than the reference pitch of 
 
 ```python
 c2_freq = 65.40639
-def frequency_to_frequency(freq):
+def frequency_to_cents(freq):
     # C2 used as base "Low C"
     return frequency_to_cents(freq, c2_freq)
 
