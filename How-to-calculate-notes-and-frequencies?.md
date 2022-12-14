@@ -1,9 +1,15 @@
 # 12-tone / Chromatic Scale
 There seems to be much terminology to refer to the same scale: (Western scale, 12-tone scale, 12-tet, Chromatic scale, equal-temperament).
 
-This following calculations and formulas in this document aim to conform to Scientific Pitch Notation (SPN) / International Pitch Notation (IPN).
+This following calculations and formulas in this document aim to conform to Scientific Pitch Notation (SPN) / International Pitch Notation (IPN). Following these definitions and rules:
+* An octave number increases by 1 upon an ascension from B to C.
+* Middle C = C4
+* A4 = MIDI Note 69
+* A440 = 440 Hz
+* A semitone
+* 1 cent = 1/100th
 
-Code snippets will by pythonic, but the formulas should be simple enough to understand and implement in any language.
+Code snippets will be pythonic, but the formulas should be simple enough to understand and implement in any language.
 
 We can define notes from A to G#.
 (I started on C here because piano is typically represented as "starting on C")
@@ -41,12 +47,14 @@ Using A4 as a reference note. The MIDI note for A4 is 69.
 ```python
 a4Freq = 440.0
 a4KeyMIDI = 69
-frequency = math.pow(2, (midiNote - a4KeyMIDI) / 12) * a4Freq
+
+def MIDINoteToFrequency(midiNote):    
+    return a4Freq * math.pow(2, (midiNote - a4KeyMIDI) / 12)
 ```
 
 
-## Converting frequency to cents
-A cent is a unit of measure used to describe the difference in pitch between two notes. It is equal to 1/100th of a semitone, which is the smallest interval commonly used in Western 12-tone music. 100 cents between notes.
+## Converting frequency to cents 
+A cent is a unit of measure used to describe the difference in pitch between two notes. It is equal to 1/100th of a semitone, which is the smallest interval commonly used in Western 12-tone music. For example are 100 cents between notes C4 and C#4.
 
 To convert the frequency of a note to cents, you can use the following formula:
 
