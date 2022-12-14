@@ -1,6 +1,4 @@
-# How do I calculate notes pitches and frequencies?
-
-Western 12 tone scale / Chromatic scale.
+# Western / 12-tone scale / 12-tet / Chromatic scale / equal-temperament 
 
 We can define notes from A to G#.
 (I started on C here because piano is typically represented as "starting on C")
@@ -12,31 +10,40 @@ Here also is alphabetically:
 `notes = ('A', 'A#', 'B', 'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#')`
 
 
-##  Calculating pitch for note:
+## Calculating pitch for note:
 Pitch of a note is typically expressed in terms of its frequency in hertz (Hz).
+
 
 `pitch = reference frequency * (2^(steps from reference note / 12))`
 
-In this formula, the reference frequency is the pitch of the reference note, which is typically A4 (also known as A440) with a frequency of 440 Hz in equal temperament. The steps from reference note is the number of steps (or intervals) the note is from the reference note on the musical scale. For example, if you want to calculate the pitch of C4 (middle C), you would use the following calculation:
+The reference frequency is the pitch of the reference note, which is typically A4 (also known as A440) with a frequency of 440 Hz in equal temperament. 
+
+`A4 = 440.0Hz`
+
+The steps from reference note is the number of steps (or intervals) the note is from the reference note on the musical scale. For example, if you want to calculate the pitch of C4 (middle C), you would use the following calculation:
 
 `pitch = 440 * (2^((3 - 9) / 12)) = 261.6255653005986`
 
 This means that the pitch of C4 is 261.6255653005986 Hz.
 
 
+# mapping midi key ID's to notes:
+
+```
+a4Freq = 440.0
+a4KeyMIDI = 69
+frequency = math.pow(2, (midiNote - a4KeyMIDI) / 12) * a4Freq
+```
 
 
 ##  Converting frequency to cents:
-A cent is 1/100th of a semitone. 100 cents between notes.
-*1200* = 12 notes * 100 cents. 
+A cent is a unit of measure used to describe the difference in pitch between two notes. It is equal to 1/100th of a semitone, which is the smallest interval commonly used in Western 12-tone music. 100 cents between notes.
 
 To convert the frequency of a note to cents, you can use the following formula:
 
 `cents = 1200 * log2(frequency / reference frequency)`
 
-In this formula, the reference frequency is a pitch that is considered to be the "zero" point for the scale, against which all other pitches are measured. For example, in equal temperament, the reference pitch is typically the note A4 (also known as A440), which has a frequency of 440 Hz.
- 
-
+1200 = 12 notes * 100 cents. The reference frequency is a pitch that is considered to be the "zero" point for the scale, against which all other pitches are measured. For example, in equal temperament, the reference pitch is typically the note A4 (also known as A440), which has a frequency of 440 Hz.
 
 Therefore, to calculate the number of cents for a given frequency in equal temperament, you can use the following formula:
 
@@ -46,7 +53,14 @@ For example, if you want to calculate the number of cents for a frequency of 220
 
 `cents = 1200 * log2(220 / 440) = -1200`
 
-This means that the pitch of A3 is 1200 cents lower than the reference pitch of A4.
+This means that the pitch of A3 is 1200 cents lower than the reference pitch of A4. A3 is 12 notes or 1 octave less than A4.
+
+## what are all the scales?
+2048 scales.
+
+## Pythagorean tuning
+todo
+
 
 # just give me data
 
