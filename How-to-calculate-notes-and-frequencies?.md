@@ -86,6 +86,12 @@ define scale....
 def todo
 ```
 
+
+## A432 and other tunings
+```python
+def todo  
+```
+
 ## Pythagorean Tuning
 
 ```python
