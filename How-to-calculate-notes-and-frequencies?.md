@@ -1,16 +1,20 @@
 # 12-tone / Chromatic Scale
 There seems to be much terminology to refer to the same scale: (Western scale, 12-tone scale, 12-tet, Chromatic scale, equal-temperament).
 
-This following calculations and formulas in this document aim to conform to Scientific Pitch Notation (SPN) / International Pitch Notation (IPN). Following these definitions and rules:
+This following calculations and formulas in this document aim to conform to Scientific Pitch Notation (SPN) / International Pitch Notation (IPN). Following these definitions and reference frequencies:
 * An octave number increases by 1 upon an ascension from B to C.
 * Middle C = C4
 * A4 = MIDI Note 69
 * A440 = 440 Hz
-* 1 semitone smallest musical interval on a standard musical keyboard.
+* 1 semitone = 100 cents.
 * 1 cent = 1/100th of a semitone
+
+A semitone is a musical interval that corresponds to the smallest step on a standard piano keyboard. It is the interval between one key and the next adjacent key on the keyboard, whether white or black. In Western music, a semitone is equal to half of a whole tone, which is the interval between two adjacent keys separated by a black key. 
+ * For example, the interval between the notes C and C# is a semitone, as is the interval between B and C.
 
 Code snippets will be pythonic, but the formulas should be simple enough to understand and implement in any language.
 
+## Defining notes
 We can define notes from A to G#. However, I started at C here because piano nomenclature is typically represented as "starting on C". And by starting our array at C it makes calculating octaves simpler.
 
 `notes = ('C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B')`
@@ -21,8 +25,6 @@ But here it is alphabetically:
 
 todo: handle sharps and flats appropriately
 
-A semitone is a musical interval that corresponds to the smallest step on a standard piano keyboard. It is the interval between one key and the next adjacent key on the keyboard, whether white or black. In Western music, a semitone is equal to half of a whole tone, which is the interval between two adjacent keys separated by a black key. 
- * For example, the interval between the notes C and C# is a semitone, as is the interval between B and C.
 
 ## Calculating pitch for note
 Pitch of a note is typically expressed in terms of its frequency in hertz (Hz).
