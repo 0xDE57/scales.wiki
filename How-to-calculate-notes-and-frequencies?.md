@@ -11,12 +11,11 @@ This following calculations and formulas in this document aim to conform to Scie
 
 Code snippets will be pythonic, but the formulas should be simple enough to understand and implement in any language.
 
-We can define notes from A to G#.
-(I started on C here because piano is typically represented as "starting on C")
+We can define notes from A to G#. However, I started at C here because piano nomenclature is typically represented as "starting on C". And by starting our array at C it makes calculating octaves simpler.
 
 `notes = ('C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B')`
 
-Here also is alphabetically:
+But here it is alphabetically:
 
 `notes = ('A', 'A#', 'B', 'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#')`
 
@@ -24,7 +23,8 @@ Here also is alphabetically:
 ## Calculating pitch for note
 Pitch of a note is typically expressed in terms of its frequency in hertz (Hz).
 
-# twelfth root of two
+
+## twelfth root of two
 
 
 `pitch = reference frequency * (2^(steps from reference note / 12))`
