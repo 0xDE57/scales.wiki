@@ -70,10 +70,11 @@ For example, if you want to calculate the number of cents for a frequency of 220
 
 `cents = 1200 * log2(220 / 440) = -1200`
 
-This means that the pitch of A3 is 1200 cents lower than the reference pitch of A4. A3 is 12 notes or 1 octave less than A4.
+This means that the pitch of A3 is 1200 cents lower than the reference pitch of A4. A3 is 12 semitones, or 1 octave less than A4.
 
 ## What are all the scales?
 2048 scales.
+define scale....
 
 ## Pythagorean tuning
 todo
