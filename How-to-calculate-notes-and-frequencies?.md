@@ -6,7 +6,8 @@ This following calculations and formulas in this document aim to conform to Scie
 * Middle C = C4
 * A4 = MIDI Note 69
 * A440 = 440 Hz
-* 12 semitones or intervals per octave. 1 semitone = 100 cents.
+* 12 intervals per octave
+* 1 semitone = 100 cents.
 * 1 cent = 1/100th of a semitone.
 * 1 octave = 1200 cents
 
@@ -39,16 +40,15 @@ The reference frequency is the pitch of the reference note, which is typically A
 `pitch = reference frequency * (2^(steps from reference note / 12))`
 
 
-The steps from reference note is the number of steps (or intervals) the note is from the reference note on the musical scale. 
-number of half steps the note is away from A4
+The steps from reference note is the number of steps or intervals the note is from the reference note on the musical scale. 
 For example, if you want to calculate the pitch of C4 (middle C), you would use the following calculation:
 
-`pitch = 440 * (2^((3 - 9) / 12)) = 261.6255653005986`
+`pitch = 440 * (2^((60-69) / 12)) = 261.6255653005986`
 
-This means that the pitch of C4 is 261.6255653005986 Hz.
+Where reference note = A4 = 69 and where C4 = 60. Frequency of C4 is 261.62 Hz.
 
 
-## Mapping MIDI key ID's to notes
+## Mapping MIDI key ID's to frequencies
 Using A4 as a reference note. The MIDI note for A4 is 69. steps from reference note = 
 (midi_note - a4_key_midi)
 
