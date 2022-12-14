@@ -481,10 +481,14 @@ w = angular frequency in radians per second = 2 * pi * frequency
 frequency = (radians per second / (2 * pi)
 
 ```
+bflat == a#
+
 B♭−57 = ?
 
-(B♭−53 = 3.235fHz?)
+B♭−53 = 3.235fHz?
 
 BTW: its midi note -??? to play C-57
 
-
+| Note | Pitch (Hz) | MIDI Note |
+| --- | --- |  --- |
+-57
