@@ -8,6 +8,7 @@ This following calculations and formulas in this document aim to conform to Scie
 * A440 = 440 Hz
 * 1 semitone = 100 cents.
 * 1 cent = 1/100th of a semitone
+* 1 octave = 1200 cents
 
 A semitone is a musical interval that corresponds to the smallest step on a standard piano keyboard. It is the interval between one key and the next adjacent key on the keyboard, whether white or black. In Western music, a semitone is equal to half of a whole tone, which is the interval between two adjacent keys separated by a black key. 
  * For example, the interval between the notes C and C# is a semitone, as is the interval between B and C.
