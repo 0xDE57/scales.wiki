@@ -93,7 +93,7 @@ def todo
 ```
 
 # just give me data
-Notes from octave -1 to 13 (`C-1 | 8.18 | 0` to `B13 | 252868.25 | 179` )
+Notes from octave -1 to 13 (`C-1 | 8.18 | 0` to `B13 | 252868.25 | 179` ) and a reference tuning of A4@440 Hz:
 | Note | Pitch (Hz) | MIDI Note |
 | --- | --- |  --- |
 | C-1  |    8.18 |    0 |
