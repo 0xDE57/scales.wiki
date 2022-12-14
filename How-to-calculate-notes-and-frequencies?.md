@@ -6,8 +6,8 @@ This following calculations and formulas in this document aim to conform to Scie
 * Middle C = C4
 * A4 = MIDI Note 69
 * A440 = 440 Hz
-* A semitone
-* 1 cent = 1/100th
+* A semitone is 
+* 1 cent = 1/100th of a semitone
 
 Code snippets will be pythonic, but the formulas should be simple enough to understand and implement in any language.
 
@@ -40,12 +40,12 @@ The steps from reference note is the number of steps (or intervals) the note is 
 This means that the pitch of C4 is 261.6255653005986 Hz.
 
 ```python
-def 
+def todo
 ```
 
 ## Mapping MIDI key ID's to notes
-Using A4 as a reference note. The MIDI note for A4 is 69.
-(midiNote - a4KeyMIDI) / 12
+Using A4 as a reference note. The MIDI note for A4 is 69. steps from reference note = 
+(midiNote - a4KeyMIDI)
 
 ```python
 a4Freq = 440.0
