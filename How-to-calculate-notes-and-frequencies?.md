@@ -6,7 +6,7 @@ This following calculations and formulas in this document aim to conform to Scie
 * Middle C = C4
 * A4 = MIDI Note 69
 * A440 = 440 Hz
-* A semitone is 
+* 1 semitone smallest musical interval on a standard musical keyboard.
 * 1 cent = 1/100th of a semitone
 
 Code snippets will be pythonic, but the formulas should be simple enough to understand and implement in any language.
@@ -19,6 +19,10 @@ But here it is alphabetically:
 
 `notes = ('A', 'A#', 'B', 'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#')`
 
+todo: handle sharps and flats appropriately
+
+A semitone is a musical interval that corresponds to the smallest step on a standard piano keyboard. It is the interval between one key and the next adjacent key on the keyboard, whether white or black. In Western music, a semitone is equal to half of a whole tone, which is the interval between two adjacent keys separated by a black key. 
+ * For example, the interval between the notes C and C# is a semitone, as is the interval between B and C.
 
 ## Calculating pitch for note
 Pitch of a note is typically expressed in terms of its frequency in hertz (Hz).
@@ -99,7 +103,7 @@ def todo
 ```
 
 # just give me data
-Notes from octave -1 to 13 (`C-1 | 8.18 | 0` to `B13 | 252868.25 | 179` ) and a reference tuning of A4@440 Hz:
+Note and pitch from octave -1 to 13 (`C-1 | 8.18 | 0` to `B13 | 252868.25 | 179` ) and a reference tuning of A4@440 Hz:
 | Note | Pitch (Hz) | MIDI Note |
 | --- | --- |  --- |
 | C-1  |    8.18 |    0 |
@@ -283,4 +287,130 @@ Notes from octave -1 to 13 (`C-1 | 8.18 | 0` to `B13 | 252868.25 | 179` ) and a 
 | A#13 | 238675.85 |  178 |
 | B13  | 252868.25 |  179 |
 
-Typical range of human hearing is 20 Hz to 20,000 kHz. So you're unlikely to hear much of anything below octave 0 (though you may feel it) and anything above octave 13.
+Typical range of human hearing is 20 Hz to 20,000 kHz. So you're unlikely to hear much of anything below octave 0 (though you may feel it) and anything above octave 10.
+
+### Shut up, I want sub octave -1 data
+These notes aren't within hearing and the frequency becomes so low 
+Note and pitch from octave -11 to -2 (`C-11 | 0.01 | -120` to `B-2 | 7.72 | -1`) and a reference tuning of A4@440 Hz:
+| Note | Pitch (Hz) | MIDI Note |
+| --- | --- |  --- |
+| C-11 |       0.01 | -120 |
+| C#-11 |       0.01 | -119 |
+| D-11 |       0.01 | -118 |
+| D#-11 |       0.01 | -117 |
+| E-11 |       0.01 | -116 |
+| F-11 |       0.01 | -115 |
+| F#-11 |       0.01 | -114 |
+| G-11 |       0.01 | -113 |
+| G#-11 |       0.01 | -112 |
+| A-11 |       0.01 | -111 |
+| A#-11 |       0.01 | -110 |
+| B-11 |       0.02 | -109 |
+| C-10 |       0.02 | -108 |
+| C#-10 |       0.02 | -107 |
+| D-10 |       0.02 | -106 |
+| D#-10 |       0.02 | -105 |
+| E-10 |       0.02 | -104 |
+| F-10 |       0.02 | -103 |
+| F#-10 |       0.02 | -102 |
+| G-10 |       0.02 | -101 |
+| G#-10 |       0.03 | -100 |
+| A-10 |       0.03 |  -99 |
+| A#-10 |       0.03 |  -98 |
+| B-10 |       0.03 |  -97 |
+| C-9  |       0.03 |  -96 |
+| C#-9 |       0.03 |  -95 |
+| D-9  |       0.04 |  -94 |
+| D#-9 |       0.04 |  -93 |
+| E-9  |       0.04 |  -92 |
+| F-9  |       0.04 |  -91 |
+| F#-9 |       0.05 |  -90 |
+| G-9  |       0.05 |  -89 |
+| G#-9 |       0.05 |  -88 |
+| A-9  |       0.05 |  -87 |
+| A#-9 |       0.06 |  -86 |
+| B-9  |       0.06 |  -85 |
+| C-8  |       0.06 |  -84 |
+| C#-8 |       0.07 |  -83 |
+| D-8  |       0.07 |  -82 |
+| D#-8 |       0.08 |  -81 |
+| E-8  |       0.08 |  -80 |
+| F-8  |       0.09 |  -79 |
+| F#-8 |       0.09 |  -78 |
+| G-8  |        0.1 |  -77 |
+| G#-8 |        0.1 |  -76 |
+| A-8  |       0.11 |  -75 |
+| A#-8 |       0.11 |  -74 |
+| B-8  |       0.12 |  -73 |
+| C-7  |       0.13 |  -72 |
+| C#-7 |       0.14 |  -71 |
+| D-7  |       0.14 |  -70 |
+| D#-7 |       0.15 |  -69 |
+| E-7  |       0.16 |  -68 |
+| F-7  |       0.17 |  -67 |
+| F#-7 |       0.18 |  -66 |
+| G-7  |       0.19 |  -65 |
+| G#-7 |        0.2 |  -64 |
+| A-7  |       0.21 |  -63 |
+| A#-7 |       0.23 |  -62 |
+| B-7  |       0.24 |  -61 |
+| C-6  |       0.26 |  -60 |
+| C#-6 |       0.27 |  -59 |
+| D-6  |       0.29 |  -58 |
+| D#-6 |        0.3 |  -57 |
+| E-6  |       0.32 |  -56 |
+| F-6  |       0.34 |  -55 |
+| F#-6 |       0.36 |  -54 |
+| G-6  |       0.38 |  -53 |
+| G#-6 |       0.41 |  -52 |
+| A-6  |       0.43 |  -51 |
+| A#-6 |       0.46 |  -50 |
+| B-6  |       0.48 |  -49 |
+| C-5  |       0.51 |  -48 |
+| C#-5 |       0.54 |  -47 |
+| D-5  |       0.57 |  -46 |
+| D#-5 |       0.61 |  -45 |
+| E-5  |       0.64 |  -44 |
+| F-5  |       0.68 |  -43 |
+| F#-5 |       0.72 |  -42 |
+| G-5  |       0.77 |  -41 |
+| G#-5 |       0.81 |  -40 |
+| A-5  |       0.86 |  -39 |
+| A#-5 |       0.91 |  -38 |
+| B-5  |       0.96 |  -37 |
+| C-4  |       1.02 |  -36 |
+| C#-4 |       1.08 |  -35 |
+| D-4  |       1.15 |  -34 |
+| D#-4 |       1.22 |  -33 |
+| E-4  |       1.29 |  -32 |
+| F-4  |       1.36 |  -31 |
+| F#-4 |       1.45 |  -30 |
+| G-4  |       1.53 |  -29 |
+| G#-4 |       1.62 |  -28 |
+| A-4  |       1.72 |  -27 |
+| A#-4 |       1.82 |  -26 |
+| B-4  |       1.93 |  -25 |
+| C-3  |       2.04 |  -24 |
+| C#-3 |       2.17 |  -23 |
+| D-3  |       2.29 |  -22 |
+| D#-3 |       2.43 |  -21 |
+| E-3  |       2.58 |  -20 |
+| F-3  |       2.73 |  -19 |
+| F#-3 |       2.89 |  -18 |
+| G-3  |       3.06 |  -17 |
+| G#-3 |       3.24 |  -16 |
+| A-3  |       3.44 |  -15 |
+| A#-3 |       3.64 |  -14 |
+| B-3  |       3.86 |  -13 |
+| C-2  |       4.09 |  -12 |
+| C#-2 |       4.33 |  -11 |
+| D-2  |       4.59 |  -10 |
+| D#-2 |       4.86 |   -9 |
+| E-2  |       5.15 |   -8 |
+| F-2  |       5.46 |   -7 |
+| F#-2 |       5.78 |   -6 |
+| G-2  |       6.12 |   -5 |
+| G#-2 |       6.49 |   -4 |
+| A-2  |       6.88 |   -3 |
+| A#-2 |       7.28 |   -2 |
+| B-2  |       7.72 |   -1 |
