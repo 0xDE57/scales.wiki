@@ -10,7 +10,7 @@ Here also is alphabetically:
 `notes = ('A', 'A#', 'B', 'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#')`
 
 
-## Calculating pitch for note:
+## Calculating pitch for note
 Pitch of a note is typically expressed in terms of its frequency in hertz (Hz).
 
 
@@ -27,7 +27,7 @@ The steps from reference note is the number of steps (or intervals) the note is 
 This means that the pitch of C4 is 261.6255653005986 Hz.
 
 
-# mapping midi key ID's to notes:
+## Mapping midi key ID's to notes
 
 ```
 a4Freq = 440.0
@@ -36,7 +36,7 @@ frequency = math.pow(2, (midiNote - a4KeyMIDI) / 12) * a4Freq
 ```
 
 
-##  Converting frequency to cents:
+## Converting frequency to cents
 A cent is a unit of measure used to describe the difference in pitch between two notes. It is equal to 1/100th of a semitone, which is the smallest interval commonly used in Western 12-tone music. 100 cents between notes.
 
 To convert the frequency of a note to cents, you can use the following formula:
@@ -55,7 +55,7 @@ For example, if you want to calculate the number of cents for a frequency of 220
 
 This means that the pitch of A3 is 1200 cents lower than the reference pitch of A4. A3 is 12 notes or 1 octave less than A4.
 
-## what are all the scales?
+## What are all the scales?
 2048 scales.
 
 ## Pythagorean tuning
