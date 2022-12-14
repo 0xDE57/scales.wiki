@@ -1,7 +1,9 @@
 # 12-tone / Chromatic Scale
 There seems to be much terminology to refer to the same scale: (Western scale, 12-tone scale, 12-tet, Chromatic scale, equal-temperament).
 
-The calculations and formulas in this document aim to conform to Scientific Pitch Notation (SPN) / International Pitch Notation (IPN).
+This following calculations and formulas in this document aim to conform to Scientific Pitch Notation (SPN) / International Pitch Notation (IPN).
+
+Code snippets will by pythonic, but the formulas should be simple enough to understand implement in any language.
 
 We can define notes from A to G#.
 (I started on C here because piano is typically represented as "starting on C")
@@ -16,7 +18,6 @@ Here also is alphabetically:
 ## Calculating pitch for note
 Pitch of a note is typically expressed in terms of its frequency in hertz (Hz).
 
-
 `pitch = reference frequency * (2^(steps from reference note / 12))`
 
 The reference frequency is the pitch of the reference note, which is typically A4 (also known as A440) with a frequency of 440 Hz in equal temperament. 
@@ -29,6 +30,9 @@ The steps from reference note is the number of steps (or intervals) the note is 
 
 This means that the pitch of C4 is 261.6255653005986 Hz.
 
+```python
+def 
+```
 
 ## Mapping MIDI key ID's to notes
 
