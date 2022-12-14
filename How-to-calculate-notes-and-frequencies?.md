@@ -24,6 +24,9 @@ Here also is alphabetically:
 ## Calculating pitch for note
 Pitch of a note is typically expressed in terms of its frequency in hertz (Hz).
 
+# twelfth root of two
+
+
 `pitch = reference frequency * (2^(steps from reference note / 12))`
 
 The reference frequency is the pitch of the reference note, which is typically A4 (also known as A440) with a frequency of 440 Hz in equal temperament. 
@@ -72,16 +75,25 @@ For example, if you want to calculate the number of cents for a frequency of 220
 
 This means that the pitch of A3 is 1200 cents lower than the reference pitch of A4. A3 is 12 semitones, or 1 octave less than A4.
 
+```python
+def todo 
+```
+
 ## What are all the scales?
 2048 scales.
 define scale....
+```python
+def todo
+```
 
-## Pythagorean tuning
-todo
+## Pythagorean Tuning
 
+```python
+def todo  
+```
 
 # just give me data
-
+Notes from octave -1 to 13 (`C-1 | 8.18 | 0` to `B13 | 252868.25 | 179` )
 | Note | Pitch (Hz) | MIDI Note |
 | --- | --- |  --- |
 | C-1  |    8.18 |    0 |
