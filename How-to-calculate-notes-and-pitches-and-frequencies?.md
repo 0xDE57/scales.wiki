@@ -1,4 +1,7 @@
-# Western / 12-tone scale / 12-tet / Chromatic scale / equal-temperament 
+# 12-tone / Chromatic Scale
+There seems to be much terminology to refer to the same scale: (Western scale, 12-tone scale, 12-tet, Chromatic scale, equal-temperament).
+
+The calculations and formulas in this document aim to conform to Scientific Pitch Notation (SPN) / International Pitch Notation (IPN).
 
 We can define notes from A to G#.
 (I started on C here because piano is typically represented as "starting on C")
@@ -27,9 +30,9 @@ The steps from reference note is the number of steps (or intervals) the note is 
 This means that the pitch of C4 is 261.6255653005986 Hz.
 
 
-## Mapping midi key ID's to notes
+## Mapping MIDI key ID's to notes
 
-```
+```python
 a4Freq = 440.0
 a4KeyMIDI = 69
 frequency = math.pow(2, (midiNote - a4KeyMIDI) / 12) * a4Freq
@@ -64,7 +67,7 @@ todo
 
 # just give me data
 
-| Note | Pitch (Hz) | Midi Note |
+| Note | Pitch (Hz) | MIDI Note |
 | --- | --- |  --- |
 | C-1  |    8.18 |    0 |
 | C#-1 |    8.66 |    1 |
@@ -174,5 +177,77 @@ todo
 | A7   |  3520.0 |  105 |
 | A#7  | 3729.31 |  106 |
 | B7   | 3951.07 |  107 |
+| C8   | 4186.01 |  108 |
+| C#8  | 4434.92 |  109 |
+| D8   | 4698.64 |  110 |
+| D#8  | 4978.03 |  111 |
+| E8   | 5274.04 |  112 |
+| F8   | 5587.65 |  113 |
+| F#8  | 5919.91 |  114 |
+| G8   | 6271.93 |  115 |
+| G#8  | 6644.88 |  116 |
+| A8   |  7040.0 |  117 |
+| A#8  | 7458.62 |  118 |
+| B8   | 7902.13 |  119 |
+| C9   | 8372.02 |  120 |
+| C#9  | 8869.84 |  121 |
+| D9   | 9397.27 |  122 |
+| D#9  | 9956.06 |  123 |
+| E9   | 10548.08 |  124 |
+| F9   | 11175.3 |  125 |
+| F#9  | 11839.82 |  126 |
+| G9   | 12543.85 |  127 |
+| G#9  | 13289.75 |  128 |
+| A9   | 14080.0 |  129 |
+| A#9  | 14917.24 |  130 |
+| B9   | 15804.27 |  131 |
+| C10  | 16744.04 |  132 |
+| C#10 | 17739.69 |  133 |
+| D10  | 18794.55 |  134 |
+| D#10 | 19912.13 |  135 |
+| E10  | 21096.16 |  136 |
+| F10  | 22350.61 |  137 |
+| F#10 | 23679.64 |  138 |
+| G10  | 25087.71 |  139 |
+| G#10 | 26579.5 |  140 |
+| A10  | 28160.0 |  141 |
+| A#10 | 29834.48 |  142 |
+| B10  | 31608.53 |  143 |
+| C11  | 33488.07 |  144 |
+| C#11 | 35479.38 |  145 |
+| D11  | 37589.09 |  146 |
+| D#11 | 39824.25 |  147 |
+| E11  | 42192.33 |  148 |
+| F11  | 44701.21 |  149 |
+| F#11 | 47359.29 |  150 |
+| G11  | 50175.42 |  151 |
+| G#11 | 53159.0 |  152 |
+| A11  | 56320.0 |  153 |
+| A#11 | 59668.96 |  154 |
+| B11  | 63217.06 |  155 |
+| C12  | 66976.14 |  156 |
+| C#12 | 70958.75 |  157 |
+| D12  | 75178.18 |  158 |
+| D#12 | 79648.51 |  159 |
+| E12  | 84384.65 |  160 |
+| F12  | 89402.43 |  161 |
+| F#12 | 94718.57 |  162 |
+| G12  | 100350.83 |  163 |
+| G#12 | 106318.0 |  164 |
+| A12  | 112640.0 |  165 |
+| A#12 | 119337.92 |  166 |
+| B12  | 126434.13 |  167 |
+| C13  | 133952.29 |  168 |
+| C#13 | 141917.51 |  169 |
+| D13  | 150356.36 |  170 |
+| D#13 | 159297.02 |  171 |
+| E13  | 168769.31 |  172 |
+| F13  | 178804.85 |  173 |
+| F#13 | 189437.14 |  174 |
+| G13  | 200701.66 |  175 |
+| G#13 | 212636.01 |  176 |
+| A13  | 225280.0 |  177 |
+| A#13 | 238675.85 |  178 |
+| B13  | 252868.25 |  179 |
 
-
+Typical range of human hearing is 20 Hz to 20,000 kHz. So you're unlikely to hear much of anything below octave 0 (though you may feel it) and anything above octave 13.
