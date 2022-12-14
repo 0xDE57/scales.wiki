@@ -18,7 +18,7 @@ A semitone is a musical interval that corresponds to the smallest step on a stan
 Code snippets will be pythonic, but the formulas should be simple enough to understand and implement in any language.
 
 ## Defining notes
-We can define notes from A to G#. However, I started at C here because piano nomenclature is typically represented as "starting on C". And by starting our array at C it makes calculating octaves simpler.
+We can define 12 notes from A to G#. However, I started at C here because piano nomenclature is typically represented as "starting on C". And by starting our array at C it makes calculating octaves simpler.
 
 `notes = ('C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B')`
 
@@ -26,7 +26,7 @@ But here it is alphabetically:
 
 `notes = ('A', 'A#', 'B', 'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#')`
 
-todo: handle sharps and flats appropriately
+todo: handle sharps and flats nomenclature appropriately
 
 
 ## Calculating pitch for note
