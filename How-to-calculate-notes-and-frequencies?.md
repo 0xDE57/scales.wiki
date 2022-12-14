@@ -1,7 +1,7 @@
 # 12-tone / Chromatic Scale
 There seems to be much terminology to refer to the same scale: (Western scale, 12-tone scale, 12-tet, Chromatic scale, equal-temperament).
 
-This following calculations and formulas in this document aim to conform to Scientific Pitch Notation (SPN) / International Pitch Notation (IPN). Following these definitions and reference frequencies:
+The following calculations and formulas aim to conform to Scientific Pitch Notation (SPN) / International Pitch Notation (IPN). It adheres to these definitions and reference frequencies:
 * An octave number increases by 1 upon an ascension from B to C.
 * Middle C = C4
 * A4 = MIDI Note 69
