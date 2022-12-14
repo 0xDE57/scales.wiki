@@ -30,7 +30,7 @@ todo: handle sharps and flats appropriately
 Pitch of a note is typically expressed in terms of its frequency in hertz (Hz).
 
 
-## twelfth root of two
+ twelfth root of two
 
 
 `pitch = reference frequency * (2^(steps from reference note / 12))`
@@ -45,9 +45,12 @@ The steps from reference note is the number of steps (or intervals) the note is 
 
 This means that the pitch of C4 is 261.6255653005986 Hz.
 
+
 ```python
-def todo
+def todo 
 ```
+
+
 
 ## Mapping MIDI key ID's to notes
 Using A4 as a reference note. The MIDI note for A4 is 69. steps from reference note = 
@@ -81,8 +84,16 @@ For example, if you want to calculate the number of cents for a frequency of 220
 
 This means that the pitch of A3 is 1200 cents lower than the reference pitch of A4. A3 is 12 semitones, or 1 octave less than A4.
 
+
 ```python
-def todo 
+c2_freq = 65.40639
+def frequency_to_frequency(freq):
+    # C2 used as base "Low C"
+    return frequency_to_cents(freq, c2_freq)
+
+
+def frequency_to_cents(freq, base_freq):
+    return (math.log(freq) - math.log(base_freq)) * 1200.0 * math.log2(math.e)
 ```
 
 ## What are all the scales?
