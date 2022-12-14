@@ -109,11 +109,7 @@ def todo
 ```
 
 
-## A432 and other tunnings
-The [delta scale](https://en.wikipedia.org/wiki/Delta_scale) is based on ≈50√3/2.
-The [gamma scale](https://en.wikipedia.org/wiki/Gamma_scale) is based on ≈20√3/2.
-The [beta scale](https://en.wikipedia.org/wiki/Beta_scale) is based on ≈11√3/2.
-The [alpha scale](https://en.wikipedia.org/wiki/Alpha_scale) is based on ≈9√3/2.
+## A432 and other tuning
 
 ```python
 def todo  
