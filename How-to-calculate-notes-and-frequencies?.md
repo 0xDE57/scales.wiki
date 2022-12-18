@@ -48,20 +48,23 @@ Pitch of a note is typically expressed in terms of its frequency in hertz (Hz).
 
 `frequency = reference frequency * 2^(steps from reference note / intervals)`
 
-The reference frequency is the pitch of the reference note, which is typically A4 (also known as A440) with a frequency of 440 Hz in equal temperament. `A4 = 440.0Hz`
+The reference frequency is the pitch of the reference note, which is typically A4 (also known as A440) with a frequency of 440 Hz in equal temperament.
 
 The steps from reference note is the number of steps or intervals the note is from the reference note on the musical scale. 
 
+'intervals = 12'
+
+`A4 = 440.0Hz` 
+
+`A = 9`
+
 `f = 440 * 2^((n-9)/12)`
-
-Where A440 is the  reference frequency and A is they 9th key counting from C.
-
 
 For example, if you want to calculate the pitch of C4 (middle C), you would use the following calculation:
 
 `pitch = 440 * (2^((0-9) / 12)) = 261.6255653005986`
 
-Frequency of C4 = 261.62 Hz. Where reference note = A440. A = 9, C = 0.
+Frequency of C4 = 261.62 Hz. Where reference note = A440. C = 0.
 
 C is the first key and A is they 9th key counting from C:
 
