@@ -3,19 +3,24 @@ There seems to be much terminology to refer to the same scale: (Western scale, 1
 
 The following calculations and formulas aim to conform to Scientific Pitch Notation (SPN) / International Pitch Notation (IPN). It adheres to these definitions and reference frequencies:
 * An octave number increases by 1 upon an ascension from B to C.
-* Middle C = C4
-* A4 = MIDI Note 69
-* A440 = 440 Hz
-* 12 intervals/semitones per octave.
+* 12 intervals: semitones per octave.
 * 1 semitone is divided into 100 cents.
 * 1 cent = 2^(1/1200) = 1.000577 
-* 1 octave = 1200 cents. a frequency ratio of 2:1
+* 1 octave = 1200 cents. (12 * 100). A frequency ratio of 2:1
 * 1 Hz = 1 cycle / second.
+* Reference notes:
+   * Middle C = C4
+   * A4 = MIDI Note 69
+   * A440 = 440 Hz
+* Frequencies calculated using "twelfth root of two": 2^(1/12)
+   * f = fRef * 2^((n-9)/intervals)
+   * Given A440 as reference frequency: f = 440 * 2^((n-9)/12)
+   * Given MIDI note m: f = 440 * 2^((m-69)/12)
 
 A semitone is a musical interval that corresponds to the smallest step on a standard piano keyboard. It is the interval between one key and the next adjacent key on the keyboard, whether white or black. In Western music, a semitone is equal to half of a whole tone, which is the interval between two adjacent keys separated by a black key. 
  * For example, the interval between the notes C and C# is a semitone, as is the interval between B and C.
 
-Code snippets will be python, but the formulas should be simple enough to understand and implement in any language.
+Code snippets are python, but the formulas and definitions should be simple enough to understand and implement in any language.
 
 ## Defining notes
 We can define 12 notes from A to G#. Here it is alphabetically:
@@ -47,6 +52,8 @@ The reference frequency is the pitch of the reference note, which is typically A
 
 `pitch = reference frequency * (2^(steps from reference note / 12))`
 
+
+'A' = position 9 in ('C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', ***'A'***, 'A#', 'B')
 
 The steps from reference note is the number of steps or intervals the note is from the reference note on the musical scale. 
 For example, if you want to calculate the pitch of C4 (middle C), you would use the following calculation:
@@ -105,7 +112,8 @@ def frequency_to_cents(freq, base_freq):
 A minor third is 3 semitones, a major third is 4 semitones, and perfect fifth is 7 semitones.
 
 2048 scales.
-define scale....
+define scale: A Scale is a group of 2 or more semitones.
+
 ```python
 def todo
 ```
@@ -313,6 +321,7 @@ Typical range of human hearing is 20 Hz to 20,000 kHz. So you're unlikely to hea
 ### Shut up, I want sub octave data
 These notes aren't within hearing, and the frequency is so low its not really sound and becomes meaningless. But if you really needed to know what frequency E-14 would be; it's 0.001257Hz and the MIDI note would be -152. You're welcome.
 
+***TODO: double check floating-point division, I don't trust the accuracy of these low calculations***
 
 Note and pitch from octave -14 to -2 (`C-14 | 0.000998 | -156` to `B-2 | 7.716927 | -1`) and a reference tuning of A4@440 Hz:
 | Note | Pitch (Hz) | MIDI Note |
