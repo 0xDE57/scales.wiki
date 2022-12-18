@@ -46,36 +46,34 @@ G♯ = A♭
 ## Calculating pitch for note using the Twelfth Root Of Two
 Pitch of a note is typically expressed in terms of its frequency in hertz (Hz).
 
-f = 440 * 2^((n-9)/12)
+`frequency = reference frequency * 2^(steps from reference note / intervals)`
 
-`frequency = reference frequency * (2^(steps from reference note / intervals))`
-
-The reference frequency is the pitch of the reference note, which is typically A4 (also known as A440) with a frequency of 440 Hz in equal temperament. 
-
-`A4 = 440.0Hz`
-
-
-Given A440 as reference frequency: f = 440 * 2^((n-9)/12)
-
-
-
-
+The reference frequency is the pitch of the reference note, which is typically A4 (also known as A440) with a frequency of 440 Hz in equal temperament. `A4 = 440.0Hz`
 
 The steps from reference note is the number of steps or intervals the note is from the reference note on the musical scale. 
+
+`f = 440 * 2^((n-9)/12)`
+
+Where A440 is the  reference frequency and A is they 9th key counting from C.
+
+
 For example, if you want to calculate the pitch of C4 (middle C), you would use the following calculation:
 
 `pitch = 440 * (2^((0-9) / 12)) = 261.6255653005986`
-`pitch = 440 * (2^((60-69) / 12)) = 261.6255653005986`
-Where reference note = A440. A = 9, C = 0.
-C is the first key and A is they 9th key counting from C:
 
-'A' = position **9** & 'C' = position **0** in `(**'C'**, 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', **'A'**, 'A#', 'B')` Frequency of C4 is 261.62 Hz.
+Frequency of C4 = 261.62 Hz. Where reference note = A440. A = 9, C = 0.
+
+C is the first key and A is they 9th key counting from C:
+'A' = position **9** & 'C' = position **0** in `(**'C'**, 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', **'A'**, 'A#', 'B')` 
 
 
 ## Mapping MIDI key ID's to frequencies
-Given MIDI note m: f = 440 * 2^((m-69)/12)
 Using A4 as a reference note. The MIDI note for A4 is 69. steps from reference note = 
-(midi_note - a4_key_midi)
+(midi_note - a4_key_midi). Given MIDI note m:
+
+`f = 440 * 2^((m-69)/12)`
+
+`pitch = 440 * (2^((60-69) / 12)) = 261.6255653005986`
 
 ```python
 def midi_note_to_frequency(midi_note):
