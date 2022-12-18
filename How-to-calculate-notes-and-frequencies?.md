@@ -64,7 +64,28 @@ For example, if you want to calculate the pitch of C4 (middle C), you would use 
 Frequency of C4 = 261.62 Hz. Where reference note = A440. A = 9, C = 0.
 
 C is the first key and A is they 9th key counting from C:
-'A' = position **9** & 'C' = position **0** in `(**'C'**, 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', **'A'**, 'A#', 'B')` 
+
+
+```python
+('C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B').index('A')
+>>> 9
+```
+
+We could also build a table:
+| Note | Index |
+| - | - |
+C | 0
+C# | 1
+D | 2
+D# | 3
+E | 4
+F | 5
+F# | 6
+G | 7
+G# | 8
+A | 9
+A# | 10
+B | 11
 
 
 ## Mapping MIDI key ID's to frequencies
