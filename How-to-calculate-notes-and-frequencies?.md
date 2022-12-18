@@ -55,38 +55,22 @@ The steps from reference note is the number of steps or intervals the note is fr
 * A4 = 440.0Hz
 * A = 9
 
-
 `f = 440 * 2^((n-9)/12)`
-
-For example, if you want to calculate the pitch of C4 (middle C), you would use the following calculation:
-
-`pitch = 440 * (2^((0-9) / 12)) = 261.6255653005986`
-
-Frequency of C4 = 261.62 Hz. Where reference note = A440. C = 0.
-
-C is the first key and A is they 9th key counting from C:
-
 
 ```python
 ('C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B').index('A')
 >>> 9
 ```
 
-We could also build a table:
-| Note | Index |
-| - | - |
-C | 0
-C# | 1
-D | 2
-D# | 3
-E | 4
-F | 5
-F# | 6
-G | 7
-G# | 8
-A | 9
-A# | 10
-B | 11
+
+For example, if you want to calculate the pitch of C4 (middle C), you would use the following calculation:
+
+`pitch = 440 * (2^((0-9) / 12)) = 261.6255653005986`
+
+Frequency of C4 = 261.62 Hz. Where reference note = A440 & C = 0:
+
+
+
 
 
 ## Mapping MIDI key ID's to frequencies
