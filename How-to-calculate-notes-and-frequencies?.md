@@ -48,7 +48,9 @@ Pitch of a note is typically expressed in terms of its frequency in hertz (Hz).
 
 `frequency = reference frequency * 2^(steps from reference note / intervals)`
 
-The reference frequency is the pitch of the reference note, which is typically A4 (also known as A440) with a frequency of 440 Hz in equal temperament.
+The reference frequency is the pitch of the reference note, which is typically A4 (also known as A440) with a frequency of 440 Hz. There are 12 intervals in equal temperament. An interval has 100 cents.
+
+`1 cent = 2^(1/12)`
 
 The steps from reference note is the number of steps or intervals the note is from the reference note on the musical scale. 
 * intervals = 12
