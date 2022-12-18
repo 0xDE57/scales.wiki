@@ -5,7 +5,7 @@ The following calculations and formulas aim to conform to Scientific Pitch Notat
 * An octave number increases by 1 upon an ascension from B to C.
 * 12 intervals: semitones per octave.
 * 1 semitone = 100 cents. (1 semitone is subdivided into 100 cents)
-* Frequencies calculated using "twelfth root of two": 2^(1/12)
+* Frequencies calculated using "twelfth root of two" rule: 2^(1/12)
 * 1 cent = 2^(1/12) = 1.05946
 * 1 octave = 1200 cents. (12 * 100). A frequency ratio of 2:1
 * 1 Hz = 1 cycle / second.
