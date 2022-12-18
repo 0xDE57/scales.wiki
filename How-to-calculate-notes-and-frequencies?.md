@@ -51,12 +51,10 @@ Pitch of a note is typically expressed in terms of its frequency in hertz (Hz).
 The reference frequency is the pitch of the reference note, which is typically A4 (also known as A440) with a frequency of 440 Hz in equal temperament.
 
 The steps from reference note is the number of steps or intervals the note is from the reference note on the musical scale. 
+* intervals = 12
+* A4 = 440.0Hz
+* A = 9
 
-'intervals = 12'
-
-`A4 = 440.0Hz` 
-
-`A = 9`
 
 `f = 440 * 2^((n-9)/12)`
 
