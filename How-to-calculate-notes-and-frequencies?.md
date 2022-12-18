@@ -4,74 +4,83 @@ There seems to be much terminology to refer to the same scale: (Western scale, 1
 The following calculations and formulas aim to conform to Scientific Pitch Notation (SPN) / International Pitch Notation (IPN). It adheres to these definitions and reference frequencies:
 * An octave number increases by 1 upon an ascension from B to C.
 * 12 intervals: semitones per octave.
-* 1 semitone is divided into 100 cents.
-* 1 cent = 2^(1/1200) = 1.000577 
+* 1 semitone = 100 cents. (1 semitone is subdivided into 100 cents)
+* Frequencies calculated using "twelfth root of two": 2^(1/12)
+* 1 cent = 2^(1/12) = 1.05946
 * 1 octave = 1200 cents. (12 * 100). A frequency ratio of 2:1
 * 1 Hz = 1 cycle / second.
 * Reference notes:
    * Middle C = C4
    * A4 = MIDI Note 69
    * A440 = 440 Hz
-* Frequencies calculated using "twelfth root of two": 2^(1/12)
-   * f = fRef * 2^((n-9)/intervals)
-   * Given A440 as reference frequency: f = 440 * 2^((n-9)/12)
-   * Given MIDI note m: f = 440 * 2^((m-69)/12)
+
 
 A semitone is a musical interval that corresponds to the smallest step on a standard piano keyboard. It is the interval between one key and the next adjacent key on the keyboard, whether white or black. In Western music, a semitone is equal to half of a whole tone, which is the interval between two adjacent keys separated by a black key. 
  * For example, the interval between the notes C and C# is a semitone, as is the interval between B and C.
 
-Code snippets are python, but the formulas and definitions should be simple enough to understand and implement in any language.
+On a guitar; each fret is an interval.
+
+
+**Code snippets are python, but the formulas and definitions should be simple enough to understand and implement in any language.**
 
 ## Defining notes
-We can define 12 notes from A to G#. Here it is alphabetically:
+We can define 12 notes from A to G#. Here it is _alphabetically_:
 
 `notes = ('A', 'A#', 'B', 'C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#')`
 
-However, I prefer to start at C instead of A here because piano nomenclature music theory is typically represented as "starting on C". 
+However, I prefer to start at **C** instead of **A** here because piano nomenclature & music theory is typically represented as "starting on C". (This also makes some calculations simple as C will be used as a reference point in later calculations.)
 
 `notes = ('C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B')`
 
-Note: use of tuple instead of an array to keep this definition immutable / read-only.
+_Note: use of tuple instead of an array to keep this definition immutable / read-only._
 
-todo: handle sharps and flats definition appropriately
-A♯/B♭
-C♯/D♭ 
-D♯/E♭
-F♯/G♭
-G♯/A♭
+**todo: handle sharps and flats definition appropriately**
+```
+A♯ = B♭
+C♯ = D♭ 
+D♯ = E♭
+F♯ = G♭
+G♯ = A♭
+```
 
-
-## Calculating pitch for note
+## Calculating pitch for note using the Twelfth Root Of Two
 Pitch of a note is typically expressed in terms of its frequency in hertz (Hz).
+
+f = 440 * 2^((n-9)/12)
+
+`frequency = reference frequency * (2^(steps from reference note / intervals))`
 
 The reference frequency is the pitch of the reference note, which is typically A4 (also known as A440) with a frequency of 440 Hz in equal temperament. 
 
 `A4 = 440.0Hz`
 
- twelfth root of two
 
-`pitch = reference frequency * (2^(steps from reference note / 12))`
+Given A440 as reference frequency: f = 440 * 2^((n-9)/12)
 
 
-'A' = position 9 in ('C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', ***'A'***, 'A#', 'B')
+
+
 
 The steps from reference note is the number of steps or intervals the note is from the reference note on the musical scale. 
 For example, if you want to calculate the pitch of C4 (middle C), you would use the following calculation:
 
+`pitch = 440 * (2^((0-9) / 12)) = 261.6255653005986`
 `pitch = 440 * (2^((60-69) / 12)) = 261.6255653005986`
+Where reference note = A440. A = 9, C = 0.
+C is the first key and A is they 9th key counting from C:
 
-Where reference note = A4 = 69 and where C4 = 60. Frequency of C4 is 261.62 Hz.
+'A' = position **9** & 'C' = position **0** in `(**'C'**, 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', **'A'**, 'A#', 'B')` Frequency of C4 is 261.62 Hz.
 
 
 ## Mapping MIDI key ID's to frequencies
+Given MIDI note m: f = 440 * 2^((m-69)/12)
 Using A4 as a reference note. The MIDI note for A4 is 69. steps from reference note = 
 (midi_note - a4_key_midi)
 
 ```python
-a4_freq = 440.0
-a4_key_midi = 69
-
-def midi_note_to_frequency(midi_note):    
+def midi_note_to_frequency(midi_note):
+    a4_freq = 440.0
+    a4_key_midi = 69    
     return a4_freq * math.pow(2, (midi_note - a4_key_midi) / 12)
 ```
 
@@ -96,10 +105,10 @@ For example, if you want to calculate the number of cents for a frequency of 220
 This means that the pitch of A3 is 1200 cents lower than the reference pitch of A4. A3 is 12 semitones, or 1 octave less than A4.
 
 
+Another method using C2 as reference frequency:
 ```python
-c2_freq = 65.40639
 def frequency_to_cents(freq):
-    # C2 used as base "Low C"
+    c2_freq = 65.40639  # C2 used as base "Low C"
     return frequency_to_cents(freq, c2_freq)
 
 
@@ -108,11 +117,11 @@ def frequency_to_cents(freq, base_freq):
 ```
 
 ## What are all the scales?
-
+define scale: A Scale is a group of 2 or more semitones.
 A minor third is 3 semitones, a major third is 4 semitones, and perfect fifth is 7 semitones.
 
 2048 scales.
-define scale: A Scale is a group of 2 or more semitones.
+
 
 ```python
 def todo
