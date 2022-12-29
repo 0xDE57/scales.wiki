@@ -15,10 +15,10 @@ The following calculations and formulas aim to conform to Scientific Pitch Notat
    * A440 = 440 Hz
 
 
-A semitone is a musical interval that corresponds to the smallest step on a standard piano keyboard. It is the interval between one key and the next adjacent key on the keyboard, whether white or black. In Western music, a semitone is equal to half of a whole tone, which is the interval between two adjacent keys separated by a black key. 
+A semitone is a musical interval that corresponds to the smallest step on a standard piano keyboard. It is the interval between one key and the next adjacent key on the keyboard, whether white or black. In Western music, a semitone is equal to half of a whole tone, which is the difference between two adjacent keys separated by a black key. 
  * For example, the interval between the notes C and C# is a semitone, as is the interval between B and C.
 
-On a guitar, each fret is an interval.
+On a guitar, each fret is a semitone.
 
 
 **Code snippets are python, but the formulas and definitions should be simple enough to understand and implement in any language.**
@@ -48,7 +48,7 @@ Pitch of a note is typically expressed in terms of its frequency in hertz (Hz).
 
 `frequency = reference frequency * 2^(steps from reference note / intervals)`
 
-The reference frequency is the pitch of the reference note, which is typically A4 (also known as A440) with a frequency of 440 Hz. There are 12 intervals in equal temperament. An interval has 100 cents.
+The reference frequency is the pitch of the reference note, which is typically A4 (also known as A440) with a frequency of 440 Hz. There are 12 intervals in equal temperament. A semitone has 100 cents.
 
 `1 cent = 2^(1/12)`
 
