@@ -9,6 +9,8 @@ The following calculations and formulas aim to conform to Scientific Pitch Notat
 * 1 cent = 2^(1/12) = 1.05946
 * 1 octave = 1200 cents. (12 * 100). A frequency ratio of 2:1
 * 1 Hz = 1 cycle / second.
+* 1 wholetone = 1 step
+* 1 semitone = 1/2 step
 * Reference notes:
    * Middle C = C4
    * A4 = MIDI Note 69
