@@ -15,7 +15,7 @@ The following calculations and formulas aim to conform to Scientific Pitch Notat
    * A440 = 440 Hz
 
 
-A semitone is a musical interval that corresponds to the smallest step on a standard piano keyboard. It is the interval between one key and the next adjacent key on the keyboard, whether white or black. In Western music, a semitone is equal to half of a whole tone, which is the difference between two adjacent keys separated by a black key. 
+A semitone is a musical interval that corresponds to the smallest step on a standard piano keyboard. It is the interval between one key and the next adjacent key on the keyboard, whether white or black. In Western music, a semitone is equal to half of a whole tone, which is the difference between two adjacent keys.
  * For example, the interval between the notes C and C# is a semitone, as is the interval between B and C.
 
 On a guitar, each fret is a semitone.
