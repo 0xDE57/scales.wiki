@@ -50,7 +50,7 @@ Pitch of a note is typically expressed in terms of its frequency in hertz (Hz).
 
 `frequency = reference frequency * 2^(steps from reference note / intervals)`
 
-The reference frequency is the pitch of the reference note, which is typically A4 (also known as A440) with a frequency of 440 Hz. There are 12 intervals in equal temperament. A semitone has 100 cents.
+The reference frequency is the pitch of the reference note, which is typically A4 (also known as A440) with a frequency of 440 Hz. There are 12 semitones in equal temperament. A semitone has 100 cents.
 
 `1 cent = 2^(1/12)`
 
